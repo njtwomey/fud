@@ -320,6 +320,12 @@ tools:
     category: bakeware
     substitutes: []
 
+  - id: springform-tin
+    name: springform tin
+    category: bakeware
+    substitutes:
+      - cake-tin
+
   - id: muffin-tin
     name: muffin tin
     category: bakeware

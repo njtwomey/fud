@@ -3974,3 +3974,58 @@ ingredients:
       fibre_g: 4
       salt_g: 0.3
     nutrition_source: estimate
+
+  - id: whipping-cream
+    name: whipping cream
+    category: dairy-eggs
+    aliases: []
+    density_g_per_ml: 0.99
+    nutrition:
+      kcal: 345
+      protein_g: 2
+      fat_g: 35
+      saturates_g: 22
+      carbs_g: 2.7
+      sugars_g: 2.7
+      fibre_g: 0
+      salt_g: 0.08
+    nutrition_source: estimate
+
+  - id: meringue
+    name: meringue
+    plural: meringues
+    category: baking
+    aliases:
+      - meringue nests
+      - Baiser
+    each_label: small nest
+    each_g: 10
+    nutrition:
+      kcal: 380
+      protein_g: 4
+      fat_g: 0.1
+      saturates_g: 0
+      carbs_g: 92
+      sugars_g: 90
+      fibre_g: 0
+      salt_g: 0.1
+    nutrition_source: estimate
+    notes: Crisp, bone-dry meringues, shop-bought or homemade.
+
+  - id: cream-stabiliser
+    name: cream stabiliser
+    category: baking
+    aliases:
+      - Sahnesteif
+      - whipped cream stabiliser
+    nutrition:
+      kcal: 350
+      protein_g: 0
+      fat_g: 0
+      saturates_g: 0
+      carbs_g: 85
+      sugars_g: 10
+      fibre_g: 0
+      salt_g: 0.5
+    nutrition_source: estimate
+    notes: A powder that helps whipped cream hold its shape. Use the amount on the packet.

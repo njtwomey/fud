@@ -196,6 +196,10 @@ tags:
     label: Indonesian
     domain: cuisine
 
+  - id: german
+    label: German
+    domain: cuisine
+
   - id: vegetarian
     label: Vegetarian
     domain: diet

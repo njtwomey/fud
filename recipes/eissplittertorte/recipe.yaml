@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=../../schemas/recipe.schema.json
+slug: eissplittertorte
+title: Eissplittertorte (frozen meringue and cream)
+summary: A no-bake German frozen torte of whipped cream folded with chunky crushed meringue and chocolate shards, frozen solid in a tin and sliced. Ten minutes of work, then the freezer does the rest.
+version: 1
+date: 2026-12-20
+status: draft
+servings: 6
+tags:
+  - dessert
+  - german
+  - no-cook
+  - make-ahead
+
+components:
+  - id: cream
+    title: Whipped cream
+    ingredients:
+      - id: cream
+        ingredient: whipping-cream
+        quantity:
+          amount: 600
+          unit: ml
+        note: cold, straight from the fridge
+      - id: stabiliser
+        ingredient: cream-stabiliser
+        optional: true
+        note: use the amount on the packet
+
+  - id: crunch
+    title: Meringue and chocolate
+    ingredients:
+      - id: meringues
+        ingredient: meringue
+        quantity:
+          amount: 200
+          unit: g
+        note: crisp and dry
+      - id: chocolate
+        ingredient: chocolate
+        quantity:
+          amount: 150
+          unit: g
+        note: hazelnut chocolate works especially well
+
+  - id: topping
+    title: Topping
+    ingredients:
+      - id: hazelnuts
+        ingredient: roasted-hazelnuts
+        quantity:
+          amount: 50
+          unit: g
+        note: roasted, to scatter over the top
+
+steps:
+  - id: line-tin
+    title: Line the tin
+    component: cream
+    kind: prep
+    text: Line a 20 cm springform tin, so the frozen torte lifts out cleanly.
+    substeps:
+      - Press a sheet of cling film or baking paper into the base and up the sides of the tin, leaving some hanging over the rim.
+      - Put the tin on a flat shelf in the freezer, so the cream sets level.
+    cue: The tin is lined with no gaps, and is cold and ready to fill.
+    active_min: 3
+    tools:
+      - tool: springform-tin
+        note: A 20 cm tin; a 22 cm one also works.
+        alternatives:
+          - cake-tin
+      - tool: cling-film
+        alternatives:
+          - baking-paper
+      - tool: freezer
+    after: []
+
+  - id: prep-crunch
+    title: Crush the meringues, chop the chocolate and the hazelnuts
+    component: crunch
+    kind: prep
+    text: Break {meringues} into chunky pieces and chop {chocolate} into shards, so both stay crunchy in the cream, then roughly chop {hazelnuts} for the topping.
+    substeps:
+      - Break {meringues} by hand into pieces, from the size of a pea up to a walnut, and leave some larger ones for crunch.
+      - Chop {chocolate} into chunky shards about 1 cm across.
+      - Keep the meringue and chocolate together in the bowl until the cream is whipped, because the meringue softens as soon as it touches moisture.
+      - Roughly chop {hazelnuts} and put them in a separate small bowl for the topping.
+    cue: Uneven chunks of meringue and chocolate shards with no fine powder, and a small bowl of roughly chopped hazelnuts.
+    active_min: 9
+    tools:
+      - tool: mixing-bowl
+      - tool: knife
+      - tool: chopping-board
+    after: []
+
+  - id: whip-cream
+    title: Whip the cream
+    component: cream
+    kind: cook
+    text: Whip {cream}, with {stabiliser} if you are using it, to [[soft-peaks|soft or medium peaks]] in a large bowl, and stop there, because folding in the meringue and chocolate firms it up further.
+    substeps:
+      - Pour {cream} into a large, cold bowl.
+      - Add {stabiliser}, if using, following the packet.
+      - Whip until the cream is thick and the peak on the whisk just flops over at the tip.
+    cue: Thick, billowy cream that holds its shape on the whisk, with a peak that bends over rather than standing stiff.
+    active_min: 5
+    tools:
+      - tool: mixing-bowl
+        note: Large and cold.
+      - tool: hand-mixer
+        alternatives:
+          - stand-mixer
+          - whisk
+    after:
+      - prep-crunch
+
+  - id: fold-mix
+    title: Fold in the meringue and chocolate
+    component: crunch
+    kind: cook
+    text: Tip the meringue pieces and chocolate shards into the cream and [[folding|fold]] them in quickly and lightly, so the meringue does not dissolve.
+    substeps:
+      - Add {meringues} and {chocolate} to the whipped cream.
+      - Fold with a large spoon or spatula, cutting down through the middle and lifting over, until just evenly spread.
+      - Stop as soon as there are no pockets of plain cream.
+    cue: Chunks of meringue and chocolate spread evenly through the cream, which is still airy.
+    active_min: 3
+    tools:
+      - tool: silicone-spatula
+        alternatives:
+          - wooden-spoon
+    after:
+      - whip-cream
+      - line-tin
+
+  - id: fill-tin
+    title: Fill the tin
+    component: cream
+    kind: cook
+    text: Spoon the mixture into the cold tin, pressing it into the corners, and smooth the top.
+    substeps:
+      - Spoon the mixture into the tin straight away.
+      - Press it gently into the edges, so there are no gaps or air pockets.
+      - Smooth the top with the back of a spoon.
+      - Cover with cling film or baking paper, folding over the overhang.
+    cue: A level top with the mixture right up to the sides of the tin.
+    active_min: 3
+    tools:
+      - tool: springform-tin
+      - tool: silicone-spatula
+    after:
+      - fold-mix
+
+  - id: freeze
+    title: Freeze until solid
+    component: cream
+    kind: wait
+    text: Freeze the torte for at least 3 hours, or overnight, until it is firm right through.
+    cue: The surface is firm when pressed, with no soft middle.
+    passive_min: 180
+    make_ahead: true
+    tools:
+      - tool: freezer
+    after:
+      - fill-tin
+
+  - id: serve
+    title: Turn out and slice
+    component: topping
+    kind: serve
+    text: Let the torte stand for 10 minutes, then release it from the tin, scatter the hazelnuts over the top and slice with a knife dipped in hot water.
+    substeps:
+      - Take the tin out of the freezer and leave it at room temperature for 10 minutes, so the torte softens enough to cut.
+      - Run a knife around the edge, release the sides of the tin and invert the torte onto a serving plate, then peel off the lining.
+      - Scatter {hazelnuts} over the top and press them lightly into the cream so they stick.
+      - Cut into 6 slices, dipping the knife in hot water and wiping it between cuts.
+      - Return any leftover slices to the freezer, wrapped.
+    cue: The torte slices cleanly, with the cream just soft at the edges, hazelnuts on top and chunks of meringue and chocolate showing.
+    active_min: 5
+    passive_min: 10
+    tools:
+      - tool: knife
+      - tool: springform-tin
+    after:
+      - freeze
+
+notes:
+  - "Meringue: use crisp, bone-dry shop-bought meringue nests, or homemade meringues that are fully dry. Soft, chewy meringue turns to mush in the cream. Add it last, and work quickly, because it begins to dissolve as soon as it meets the cream."
+  - "Cream: it whips best when the cream, the bowl and the whisk are cold. Double cream works instead of whipping cream, but it thickens faster, so stop earlier."
+  - "Stabiliser: optional. A cream stabiliser powder helps the cream hold its shape, and makes the slices cleaner and the torte less likely to weep as it thaws."
+  - "Chocolate: hazelnut chocolate is especially good, and milk or dark chocolate also work. Keep it cold and chop it on a cold board so it does not smear."
+  - "Hazelnuts: scatter them on top after turning the torte out, once the surface has softened a little, so they stick and stay crunchy. They suit the chocolate, and a hazelnut chocolate makes this even more nutty."
+  - "Tin: a silicone cake tin also works. Turn the frozen torte out onto the plate and peel the tin away."
+  - "Make ahead: it needs at least 3 hours in the freezer, and is just as good frozen overnight."
+
+open_questions:
+  - "The hazelnut topping is an addition to the source, and 50 g of roasted hazelnuts is an assumed amount for 6 slices."
+  - "The source gives no tin size. 20 cm is assumed to hold about 1.5 litres of mixture, and a 22 cm tin gives a slightly thinner torte."
+  - "Servings: the source says 4 to 6, and this is written for 6 slices."
+  - "The source gives no storage time for leftovers; wrapped slices go back in the freezer."
+  - "The amount of cream stabiliser depends on the brand, so it is left to the packet."
+  - "Lining the tin, standing the torte for 10 minutes and slicing with a hot knife are additions to the source steps."
