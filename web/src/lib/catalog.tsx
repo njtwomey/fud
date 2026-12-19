@@ -11,9 +11,7 @@ export interface CatalogIndex {
 }
 
 export type CatalogState =
-  | { status: 'loading' }
-  | { status: 'error'; message: string }
-  | { status: 'ready'; index: CatalogIndex }
+  { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; index: CatalogIndex }
 
 export function indexCatalog(catalog: Catalog): CatalogIndex {
   return {
