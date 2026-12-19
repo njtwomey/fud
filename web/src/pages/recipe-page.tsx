@@ -5,6 +5,7 @@ import { imageUrl, useCatalog } from '@/lib/catalog'
 import { CollapsibleSection } from '@/lib/components/collapsible-section'
 import { CookingModeToggle } from '@/lib/components/cooking-mode-toggle'
 import { CookingView } from '@/lib/components/cooking-view'
+import { CopyRecipeButton } from '@/lib/components/copy-recipe-button'
 import { IngredientPanel } from '@/lib/components/ingredient-panel'
 import { NutritionTable } from '@/lib/components/nutrition-table'
 import { ScrollPanel } from '@/lib/components/scroll-panel'
@@ -25,6 +26,7 @@ import {
   formatDuration,
   groupSteps,
   type MethodView,
+  recipeToMarkdown,
   stepLineIds,
   totalMinutes,
   usedLineIds,
@@ -132,7 +134,10 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             {tags.get(t)?.label ?? t}
           </Badge>
         ))}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <CopyRecipeButton
+            getText={() => recipeToMarkdown({ recipe: cooked, servings, ingredients, tools, tags, techniques })}
+          />
           <CookingModeToggle />
           <Button size="sm" variant={done.size > 0 ? 'secondary' : 'default'} onClick={() => setCooking(true)}>
             <ChefHat />

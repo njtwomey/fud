@@ -49,8 +49,8 @@ list of steps. Each step has a `kind` (prep, cook, wait, serve), a component, du
 dependencies. Every view is derived from that, nothing is stored twice: method "as written" / "prep first" /
 "by phase" (`lib/recipe/views.ts`), the timeline (`lib/recipe/schedule.ts`, earliest and latest start with slack),
 scaling (`lib/recipe/units.ts`), nutrition (`lib/recipe/nutrition.ts`, computed from per-100 g taxonomy data),
-and the shopping list (`lib/recipe/shopping.ts`). Step text uses `{line-id}` tokens so quantities scale.
-See `docs/schema.md`.
+the shopping list (`lib/recipe/shopping.ts`) and the Markdown copy of a recipe (`lib/recipe/markdown.ts`). Step text
+uses `{line-id}` tokens so quantities scale. See `docs/schema.md`.
 
 **One validation pipeline, shared by browser and scripts.** `scripts/lib/load.ts` reads YAML and runs the Zod
 file schemas; `lib/recipe/validate.ts` (pure, no filesystem) does the cross-reference checks and is used by

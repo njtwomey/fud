@@ -1,6 +1,24 @@
 import { type Ingredient, NUTRITION_FIELDS, type NutritionValues, type Recipe } from '../schema'
 import { toGrams } from './units'
 
+/** The nutrition rows in the order they are shown, with their labels and units. */
+export const NUTRITION_ROWS: { key: keyof NutritionValues; label: string; unit: string }[] = [
+  { key: 'kcal', label: 'Energy', unit: 'kcal' },
+  { key: 'fat_g', label: 'Fat', unit: 'g' },
+  { key: 'saturates_g', label: 'of which saturates', unit: 'g' },
+  { key: 'carbs_g', label: 'Carbohydrate', unit: 'g' },
+  { key: 'sugars_g', label: 'of which sugars', unit: 'g' },
+  { key: 'fibre_g', label: 'Fibre', unit: 'g' },
+  { key: 'protein_g', label: 'Protein', unit: 'g' },
+  { key: 'salt_g', label: 'Salt', unit: 'g' },
+]
+
+/** Energy is shown in whole kcal; everything else keeps one decimal. */
+export function formatNutrition(value: number | undefined, unit: string): string {
+  if (value === undefined) return '–'
+  return `${unit === 'kcal' ? Math.round(value) : value} ${unit}`
+}
+
 export interface NutritionEstimate {
   perServing: NutritionValues
   /** Share (0 to 1) of known ingredient mass that had nutrition data. */

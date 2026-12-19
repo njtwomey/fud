@@ -1,4 +1,4 @@
-import type { Ingredient, Quantity } from '../schema'
+import type { Ingredient, Quantity, Step } from '../schema'
 
 export type BaseUnit = 'g' | 'ml' | 'each' | 'tsp'
 
@@ -101,4 +101,13 @@ export function describeQuantity(quantity: Quantity | undefined, factor: number,
     return `${amount} ${scaled.amount <= 1 ? ingredient.name : (ingredient.plural ?? ingredient.name)}`
   }
   return `${formatBase(scaled, ingredient)} ${ingredient.name}`
+}
+
+/** "5 min", "2 min + 15 min waiting", or null when the step has no duration. */
+export function stepTiming(step: Step): string | null {
+  if (step.active_min > 0) {
+    const waiting = step.passive_min > 0 ? ` + ${formatDuration(step.passive_min)} waiting` : ''
+    return `${formatDuration(step.active_min)}${waiting}`
+  }
+  return step.passive_min > 0 ? `${formatDuration(step.passive_min)} waiting` : null
 }

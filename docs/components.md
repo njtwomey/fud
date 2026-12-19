@@ -20,10 +20,11 @@ Primitives from shadcn live in `web/src/lib/ui/` and are not listed.
 | `ZoomableImage`      | Photo thumbnail that opens full size in a modal with its caption (shadcn Dialog)                                                                                                                                         | `src`, `alt`, `caption`, `className`                                                               |
 | `CollapsibleSection` | Titled block that folds away; open state remembered in the browser (shadcn Collapsible)                                                                                                                                  | `id`, `title`, `defaultOpen`                                                                       |
 | `CookingModeToggle`  | Keeps the screen awake while cooking (Screen Wake Lock API); hidden where unsupported; off by default                                                                                                                    | none                                                                                               |
+| `CopyRecipeButton`   | "Copy whole recipe": writes the recipe as Markdown (`recipeToMarkdown`, with the chosen servings and swaps) to the clipboard and says it has                                                                             | `getText`, `label`                                                                                 |
 | `SearchDialog`       | Search palette (shadcn Command in a Dialog): type to match a recipe by title, ingredient or tag, arrows and Enter to open it                                                                                             | `open`, `onOpenChange`, `onSelectRecipe(slug)`                                                     |
 
 Non-visual `lib` modules: `theme` (provider, `useTheme`: light or dark, plus `toggleTheme`), `catalog` (loader, provider, `useCatalog`, URL helpers),
-`plan` (shopping plan and chosen swaps in localStorage), `hooks/use-local-storage`, `hooks/use-search-shortcut` (`/` or Cmd/Ctrl+K, ignored in fields and while a dialog is open), and `recipe/*` (units, schedule, nutrition,
+`plan` (shopping plan and chosen swaps in localStorage), `hooks/use-local-storage`, `hooks/use-search-shortcut` (`/` or Cmd/Ctrl+K, ignored in fields and while a dialog is open), and `recipe/*` (units, schedule, nutrition, markdown export,
 views, text, shopping, validate).
 
 Composed patterns in `web/src/ux/`:
